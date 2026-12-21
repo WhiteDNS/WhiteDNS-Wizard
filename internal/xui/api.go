@@ -75,14 +75,14 @@ func normalizeBasePath(basePath string) string {
 }
 
 func (c *APIClient) Login(ctx context.Context, username, password string) error {
-	if err := c.refreshCSRF(ctx, "csrf-token"); err != nil {
-		return err
-	}
-	body := map[string]string{"username": username, "password": password}
-	if _, err := c.doJSON(ctx, http.MethodPost, "login", body, nil); err != nil {
-		return fmt.Errorf("login to 3x-ui panel: %w", err)
-	}
-	return nil
+    if err := c.refreshCSRF(ctx, "csrf-token"); err != nil {
+        return err
+    }
+    body := map[string]string{"username": username, "password": password}
+    if _, err := c.doJSON(ctx, http.MethodPost, "login", body, nil); err != nil {
+        return fmt.Errorf("login to 3x-ui panel: %w", err)
+    }
+    return c.refreshCSRF(ctx, "csrf-token")
 }
 
 func (c *APIClient) ListInbounds(ctx context.Context) ([]Inbound, error) {

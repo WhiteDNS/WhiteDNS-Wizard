@@ -397,11 +397,19 @@ func shadowsocksClient(password, email, comment string) map[string]any {
 }
 
 func shortSubID(value string) string {
-	value = strings.NewReplacer("-", "", "_", "").Replace(value)
-	if len(value) > 16 {
-		return value[:16]
-	}
-	return value
+    value = strings.Map(func(r rune) rune {
+        if r >= 'a' && r <= 'z' ||
+            r >= 'A' && r <= 'Z' ||
+            r >= '0' && r <= '9' {
+            return r
+        }
+        return -1
+    }, value)
+
+    if len(value) > 16 {
+        return value[:16]
+    }
+    return value
 }
 
 func wsTLSStream(proto types.Protocol, certPath, keyPath string) map[string]any {
